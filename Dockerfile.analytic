@@ -1,0 +1,16 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+#
+#RUN pip install uv
+#
+#COPY analytic/pyproject.toml .
+#COPY analytic/uv.lock .
+#
+#RUN uv sync --frozen --no-dev
+##/
+
+COPY analytic/ .
+
+EXPOSE 8000

@@ -1,7 +1,6 @@
 from sqlmodel import SQLModel, Field
 
 # User's database model
-# role silinecek
 class User(SQLModel,table=True):
     __tablename__ = "users"
 

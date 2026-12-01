@@ -1,7 +1,5 @@
 from app.redis_client.redis_client import cache_add,cache_get,cache_delete,stream_add_link
-from app.crud.links import get_link,create_link,delete_link,update_link
-
-# Authentication eklenecek
+from app.crud.links import get_link,create_link,delete_link,update_link,AliasAlreadyExists
 
 class LinkNotFoundError(Exception):
     pass
@@ -23,7 +21,10 @@ def redirect_link_service(session, alias: str) -> str:
     return cached["link"]
 
 def add_link_service(session,alias:str,link:str,user_id:int):
-    link = create_link(session,link,alias,user_id)
+    try:
+        link = create_link(session,link,alias,user_id)
+    except AliasAlreadyExists:
+        raise AliasAlreadyExists
     return link
 
 def delete_link_service(session,alias:str,user_id:int):

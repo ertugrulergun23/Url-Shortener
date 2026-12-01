@@ -1,10 +1,9 @@
-from fastapi import HTTPException
 from sqlmodel import Session, select
 from sqlalchemy.exc import IntegrityError
 
-from app.models.link import Link
+from app.models.link_model import Link
 
-class AliasAlredyExists(Exception):
+class AliasAlreadyExists(Exception):
     pass
 
 # Link model CRUD functions
@@ -16,15 +15,13 @@ def create_link(session: Session,url:str,alias:str,user_id:int) -> Link:
         session.commit()
     except IntegrityError:
         session.rollback()
-        raise AliasAlredyExists(alias)
+        raise AliasAlreadyExists("This alias cannot be used.")
     session.refresh(link)
     return link
 
 def get_link(session: Session, alias:str) -> Link:
     statement = select(Link).where(Link.alias==alias)
     link = session.exec(statement).first()
-    if link is None:
-        raise HTTPException(status_code=404, detail="Link not found")
     return link
 
 def get_user_links(session:Session,user_id:int):
@@ -47,7 +44,7 @@ def update_link(session:Session, alias:str, new_url:str|None = None, new_alias:s
         session.commit()
     except IntegrityError:
         session.rollback()
-        raise AliasAlredyExists(new_alias)
+        raise AliasAlreadyExists("This alias cannot be used.")
     
     session.refresh(link)
     return link

@@ -1,5 +1,5 @@
 import os
-from sqlmodel import create_engine, Session, text
+from sqlmodel import create_engine, Session
 from dotenv import load_dotenv
 
 load_dotenv()

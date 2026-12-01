@@ -1,7 +1,6 @@
-from fastapi import HTTPException
 from sqlmodel import Session, select
 
-from app.models.user import User
+from app.models.user_model import User
 
 class UsernameIsNotValid(Exception):
     pass
@@ -12,7 +11,7 @@ def create_user(session: Session,username:str,password:str) -> User:
     user = get_user(session=session,username=username)
 
     if user is not None:
-        raise UsernameIsNotValid("Kullanici adi uygun degil")
+        raise UsernameIsNotValid("This username cannot be used.")
 
     user = User(username=username,password=password)
     session.add(user)
@@ -24,14 +23,10 @@ def create_user(session: Session,username:str,password:str) -> User:
 def get_user(session: Session, username:str) -> User:
     statement = select(User).where(User.username == username)
     user = session.exec(statement=statement).first()
-    if user is None:
-        raise HTTPException(status_code=404, detail="User not found")
     return user
 
 def get_user_by_id(session:Session,user_id:int)->User:
     user = session.get(User,user_id)
-    if user is None:
-        raise HTTPException(status_code=404, detail="User not found")
     return user
 
 def update_user(session: Session, user_id: int,new_username:str|None = None,new_password:str|None = None) -> User:

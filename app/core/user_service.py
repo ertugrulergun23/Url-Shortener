@@ -25,7 +25,7 @@ def create_user_service(session,username:str,password:str):
     user = create_user(session,username,password)
     if user is None:
         return None
-    stream_add_user({"user_id":user.id,"username":user.username,"password":user.password})
+    stream_add_user({"user_id":user.id,"username":user.username,"password":user.password,"type":"create"})
     return user.id
 
 def update_user_service(session,user_id:int,new_username:str,new_password:str):
@@ -35,12 +35,15 @@ def update_user_service(session,user_id:int,new_username:str,new_password:str):
 
     if user is None:
         raise UserNotFoundError("User cannot found")
-
+    
+    stream_add_user({"user_id":user.id,"username":user.username,"password":user.password,"type":"update"})
     return user.id
 
 
 def delete_user_service(session,user_id:int):
     result = delete_user(session,user_id=user_id)
+    if result:
+        stream_add_user({"user_id":user_id,"username":"None","password":"None","type":"delete"})
     return result
 
 

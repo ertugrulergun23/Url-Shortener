@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: analytic-db-headless
+  namespace: url-shortener
+spec:
+  clusterIP: None
+
+  selector:
+    app: analytic-db
+  ports:
+  - name: database
+    port: 5432
+    targetPort: 5432
+    protocol: TCP

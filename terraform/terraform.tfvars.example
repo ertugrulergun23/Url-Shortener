@@ -1,0 +1,20 @@
+aws_region   = "eu-central-1"
+project_name = "url-shortener"
+environment  = "dev"
+domain_name  = "short.example.com"
+
+# App service sizing & scaling
+app_cpu           = 512
+app_memory        = 1024
+app_desired_count = 3
+app_min_capacity  = 3
+app_max_capacity  = 10
+
+# Analytic service sizing
+analytic_cpu           = 256
+analytic_memory        = 512
+analytic_desired_count = 1
+
+# Dev/portfolio database & cache sizing
+db_instance_class = "db.t4g.micro"
+redis_node_type   = "cache.t4g.micro"

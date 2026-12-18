@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: analytic-db-stateful
+  namespace: url-shortener
+spec:
+  selector:
+    matchLabels:
+      app: analytic-db
+  serviceName: analytic-db-headless
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: analytic-db
+    spec:
+      containers:
+        - name: url-shortener-analytic-db
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_PASSWORD
+              value: "analytic-pass"
+            - name: POSTGRES_DB
+              value: "analytic-db"
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          volumeMounts:
+            - name: database-data-analytic
+              mountPath: /var/lib/postgresql/data
+  volumeClaimTemplates:
+    - metadata:
+        name: database-data-analytic
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 5Gi
